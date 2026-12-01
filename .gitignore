@@ -1,0 +1,9 @@
+# data lives on Honeydew in /scratch/nmep-sae/data, never in git
+*.npy
+*.mat
+*.pt
+*.h5
+dummy_data/
+wandb/
+__pycache__/
+.venv/

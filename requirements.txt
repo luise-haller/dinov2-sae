@@ -1,0 +1,7 @@
+torch
+transformers>=4.48   # first version with Dinov2WithRegisters
+h5py
+numpy
+pillow
+matplotlib
+wandb
