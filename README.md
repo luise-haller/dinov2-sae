@@ -1,4 +1,4 @@
-# DINOv2 Sparse Autoencoder (NMEP Fall 2026)
+# DINOv2 Sparse Autoencoder (NMEP Fall 2026 Final Project)
 
 TopK sparse autoencoder on frozen DINOv2 ViT-S/14 (with registers) patch tokens, trained on
 NYU Depth v2. Team: Luise Haller, Kavya Gupta, Ananya Pradhan, Saanvi Sheoran.
