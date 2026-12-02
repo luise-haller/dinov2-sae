@@ -1,7 +1,7 @@
 """Sanity-check acts.npy and make the PCA-to-RGB figure.
 
 Usage:
-    python extract/sanity_check.py --data /scratch/nmep-sae/data --out viz/pca_rgb.png
+    python extract/sanity_check.py --data /data/nmep-sae/data --out viz/pca_rgb.png
 
 Prints shape / dtype / NaN count / mean / std / token-norm stats, then fits a 3-component
 PCA on patch tokens from many images and colors each image's 16x16 patch grid by those 3

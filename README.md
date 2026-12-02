@@ -11,7 +11,7 @@ viz/       feature galleries, top-activating patches (Kavya)
 
 ## Data format (read this before writing code)
 
-All data lives on Honeydew in **`/scratch/nmep-sae/data/`** (never commit `.npy` files).
+All data lives on Honeydew in **`/data/nmep-sae/data/`** (never commit `.npy` files).
 
 | File | dtype | Shape | What it is |
 |---|---|---|---|
@@ -29,7 +29,7 @@ row `r = t // 16`, column `c = t % 16`, and covers pixels
 
 ```python
 import json, numpy as np, torch
-D = "/scratch/nmep-sae/data"
+D = "/data/nmep-sae/data"
 acts  = np.load(f"{D}/acts.npy", mmap_mode="r")            # [1449, 256, 384] float16
 split = json.load(open(f"{D}/split.json"))
 X = torch.from_numpy(acts[split["train"]].astype(np.float32)).reshape(-1, 384)  # [307200, 384]
@@ -45,14 +45,14 @@ python extract/make_dummy_data.py --out dummy_data --n 100   # small and fast
 python extract/make_dummy_data.py --out dummy_data           # full size, ~650 MB
 ```
 
-Then point your code at `dummy_data/` instead of `/scratch/nmep-sae/data/`.
+Then point your code at `dummy_data/` instead of `/data/nmep-sae/data/`.
 
 ## Reproduce the data
 
 ```bash
 pip install -r requirements.txt
-wget -c http://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat -P /scratch/nmep-sae/data
-python extract/prepare_nyu.py --mat /scratch/nmep-sae/data/nyu_depth_v2_labeled.mat --out /scratch/nmep-sae/data
-python extract/extract.py     --data /scratch/nmep-sae/data --layer 10
-python extract/sanity_check.py --data /scratch/nmep-sae/data --out viz/pca_rgb.png
+wget -c http://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat -P /data/nmep-sae/data
+python extract/prepare_nyu.py --mat /data/nmep-sae/data/nyu_depth_v2_labeled.mat --out /data/nmep-sae/data
+python extract/extract.py     --data /data/nmep-sae/data --layer 10
+python extract/sanity_check.py --data /data/nmep-sae/data --out viz/pca_rgb.png
 ```

@@ -11,8 +11,8 @@
 
 set -euo pipefail
 source .venv/bin/activate            # or: conda activate nmep-sae
-export HF_HOME=/scratch/nmep-sae/hf_cache
-DATA=/scratch/nmep-sae/data
+export HF_HOME=/data/nmep-sae/hf_cache
+DATA=/data/nmep-sae/data
 
 python extract/extract.py --data $DATA --layer 10 --batch-size 64
 python extract/sanity_check.py --data $DATA --out viz/pca_rgb.png

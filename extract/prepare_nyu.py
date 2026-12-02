@@ -1,8 +1,8 @@
 """Turn NYU Depth v2 (labeled .mat) into 224x224 crops + matching depth + a fixed split.
 
 Usage:
-    python extract/prepare_nyu.py --mat /scratch/nmep-sae/data/nyu_depth_v2_labeled.mat \
-                                  --out /scratch/nmep-sae/data
+    python extract/prepare_nyu.py --mat /data/nmep-sae/data/nyu_depth_v2_labeled.mat \
+                                  --out /data/nmep-sae/data
 
 Writes to --out:
     images.npy   uint8   [1449, 224, 224, 3]   RGB crops, NOT normalized (good for plotting)

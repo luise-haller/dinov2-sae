@@ -1,4 +1,4 @@
-# data lives on Honeydew in /scratch/nmep-sae/data, never in git
+# data lives on Honeydew in /data/nmep-sae/data, never in git
 *.npy
 *.mat
 *.pt

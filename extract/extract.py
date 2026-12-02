@@ -1,7 +1,7 @@
 """Run frozen DINOv2 ViT-S/14 (with registers) on images.npy and save patch-token activations.
 
 Usage:
-    python extract/extract.py --data /scratch/nmep-sae/data --layer 10
+    python extract/extract.py --data /data/nmep-sae/data --layer 10
 
 Reads  <data>/images.npy  uint8 [N, 224, 224, 3]
 Writes <data>/acts.npy    float16 [N, 256, 384]   (patch tokens only, row-major 16x16 grid)
