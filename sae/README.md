@@ -6,12 +6,13 @@ TopK sparse autoencoder (Gao et al., 2024) trained on frozen DINOv2 patch tokens
 
 From the repo root:
 
-    python -m sae.train --features /data/nmep-sae/data/<features file> \
-        --drop-prefix 5 --expansion 8 --k 32 --epochs 50 --wandb --out sae_ckpt.pt
+    python -m sae.train --features /data/nmep-sae/data/acts.npy \
+        --split-json /data/nmep-sae/data/split.json \
+        --expansion 8 --k 32 --epochs 50 --wandb --out /data/nmep-sae/ckpts/sae_k32_x8.pt
 
-- Features can be `.npy`, `.pt` or `.h5`, shaped `[n_images, n_tokens, 384]` (preferred) or `[n_tokens, 384]`.
-- `--drop-prefix 5` drops the CLS + 4 register tokens if extraction saved them.
-- Validation holds out whole images (5% by default).
+- `acts.npy` is `[1449, 256, 384]`: block-10 patch tokens, CLS + registers already dropped.
+- `--split-json` trains on the 1200 `train` images and validates on the 249 `analysis` images.
+- Features can also be `.pt` or `.h5`. If they still include CLS + 4 registers, add `--drop-prefix 5`.
 - Main metric: **FVU** (fraction of variance unexplained). Lower is better. Also watch the fraction of dead latents.
 
 ## Use a trained SAE (for viz)

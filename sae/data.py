@@ -59,6 +59,21 @@ def load_patch_tokens(path: str, h5_key: str | None = None, drop_prefix: int = 0
     return torch.from_numpy(np.ascontiguousarray(tokens, dtype=np.float32)), grid
 
 
+def split_from_json(tokens: torch.Tensor, grid: dict | None, split_path: str,
+                    train_key: str = "train", val_key: str = "analysis"):
+    """Use the team's fixed image split (split.json: {"train": [...], "analysis": [...]})."""
+    import json
+    if grid is None:
+        raise ValueError("--split-json needs per-image features shaped [n_images, n_patches, d]")
+    with open(split_path) as f:
+        split = json.load(f)
+    by_img = tokens.view(grid["n_images"], grid["n_patches"], -1)
+    d = tokens.shape[1]
+    train = by_img[torch.tensor(split[train_key])].reshape(-1, d)
+    val = by_img[torch.tensor(split[val_key])].reshape(-1, d) if val_key in split else tokens[:0]
+    return train, val
+
+
 def split_by_image(tokens: torch.Tensor, grid: dict | None, val_frac: float, seed: int):
     """Hold out whole images for validation (avoids leaking neighbouring patches)."""
     g = torch.Generator().manual_seed(seed)

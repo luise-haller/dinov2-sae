@@ -16,7 +16,7 @@ import time
 
 import torch
 
-from sae.data import load_patch_tokens, split_by_image
+from sae.data import load_patch_tokens, split_by_image, split_from_json
 from sae.model import TopKSAE
 
 
@@ -37,12 +37,16 @@ def parse_args():
     p.add_argument("--batch-size", type=int, default=4096)
     p.add_argument("--lr", type=float, default=4e-4)
     p.add_argument("--warmup-steps", type=int, default=100)
-    p.add_argument("--val-frac", type=float, default=0.05)
+    p.add_argument("--split-json", default=None,
+                   help="team split file: train on 'train' images, validate on 'analysis' images")
+    p.add_argument("--val-frac", type=float, default=0.05,
+                   help="random held-out image fraction (only used without --split-json)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--log-every", type=int, default=50)
     p.add_argument("--out", default="sae_ckpt.pt")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--wandb", action="store_true")
+    p.add_argument("--wandb-entity", default="nmep-final-proj")
     p.add_argument("--wandb-project", default="dinov2-sae")
     p.add_argument("--run-name", default=None)
     return p.parse_args()
@@ -71,7 +75,10 @@ def main():
     dev = torch.device(args.device)
 
     tokens, grid = load_patch_tokens(args.features, args.key, args.drop_prefix)
-    train_x, val_x = split_by_image(tokens, grid, args.val_frac, args.seed)
+    if args.split_json:
+        train_x, val_x = split_from_json(tokens, grid, args.split_json)
+    else:
+        train_x, val_x = split_by_image(tokens, grid, args.val_frac, args.seed)
     train_x, val_x = train_x.to(dev), val_x.to(dev)
     d_in = train_x.shape[1]
     print(f"features {tuple(tokens.shape)}  grid={grid}  train={len(train_x)}  val={len(val_x)}")
@@ -94,7 +101,7 @@ def main():
     run = None
     if args.wandb:
         import wandb
-        run = wandb.init(project=args.wandb_project, name=args.run_name,
+        run = wandb.init(entity=args.wandb_entity, project=args.wandb_project, name=args.run_name,
                          config={**vars(args), **model.config(), "grid": grid})
 
     step, t0 = 0, time.time()
